@@ -1,0 +1,94 @@
+*{
+    font-family: 'Poppins', sans-serif;
+}
+body{
+    background-image: url(photo-1671347020855-8f35d210ee9a.jpg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    height: 120vh;
+
+}
+header{
+    display: inline;
+    padding: 70vh;
+}
+header img{
+    width: 200px;
+    height: 200px;
+}
+.inputs {
+  position: relative;
+  width: 300px;
+  margin-left: 495px;
+  margin-bottom: 30px;
+}
+.input1,
+.input2{
+    display: block;
+    text-align: center;
+    padding: 15px 90px;
+    margin-top: 20px;
+    border-radius: 30px ;
+    background-color: wheat;
+}
+.input-icon {
+  position: absolute;
+  left: 20px;
+  top: 21%;
+  transform: translateY(-50%);
+  width: 20px; /* Tamaño del logo */
+  height: 20px;
+  pointer-events: none; /*
+} Para que el ícono no bloquee el input */
+}
+
+.olvido{
+    display: inline;
+    margin-left: 360px;
+    margin-top: 50px;
+    padding-left: 30px;
+    
+}
+.olvido button{
+      padding: 20px 60px;
+      margin-right: 40px;
+      margin-left: 30px;
+      background-color:grey;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.3s ease; /* Suaviza la transición */
+    }
+
+.olvido a{
+     background-color: grey;
+      color: rgb(199, 199, 164);
+}    
+footer{
+    position: relative;
+    margin-left: 490px;
+    margin-top: 50px;
+}
+footer h3{
+    color: azure;
+    margin-left: 31px;
+    font-size: 24px;
+}
+footer button{
+    padding: 5px 30px;
+      margin-left:100px;
+      background-color:grey;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.3s ease;    
+}
+footer a{
+    background-color: grey;
+      color: rgb(199, 199, 164);
+}
