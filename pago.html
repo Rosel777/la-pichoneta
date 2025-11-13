@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reservacion de horario</title>
+</head>
+<style>
+   *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  body{
+    background-color:lightslategrey;
+  }
+  .container{
+    background-color:rgb(66, 65, 65);
+    display: flex;
+    height: 600px;
+    width: 1000px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.4);
+    margin: auto;
+    margin-top: 70px;
+  }
+  .info{
+    padding: 150px 100px;
+    width: 500px;
+  }
+  .info h2{
+    color: #fff;
+    text-transform: uppercase;
+    font-size: 50px;
+    margin-bottom: 25px;
+  }
+  .form{
+  padding: 150px 100px;
+  width: 50%;
+  text-align: center;
+  background-color: #fff;
+}
+.form h3{
+  color: firebrick;
+  font-size: 30px;
+  margin-bottom: 25px;
+}
+.inputs{
+  display: flex;
+  flex-direction: column;
+}
+.box{
+  outline: none;
+  border-color: khaki;
+  border-width: 0px,0px,0px,5px;
+  border-style: solid;
+  padding: 15px 35px;
+  margin-bottom: 20px;
+  background-color: #fff;
+}
+.btn{
+  display: flex;
+  flex-direction: column;
+}
+.btn-1{
+  background-color: rgb(58, 54, 54);
+  padding: 15px;
+  border: 0;
+  color: #fff;
+  font-size: 18px;
+  text-transform: uppercase;
+  border-radius: 25px;
+  margin-top: 10px;
+ 
+  
+}
+
+</style>
+<body>
+  
+<div class="container">
+  <div class="info">
+     <h2>Confirmar tu reserva</h2>
+<p>Hora seleccionada: <strong>{{ hora }}</strong></p>
+  </div>
+<form class="form" action="/confirmar" method="post">
+  <h3>Elegí tu método de pago:</h3>
+  <div class="inputs">
+    <input class="box" type="radio" name="pago" value="efectivo" id="efectivo" required>
+    <label for="efectivo">Efectivo</label><br>
+
+    <input class="box" type="radio" name="pago" value="transferencia" id="transferencia">
+    <label for="transferencia">Transferencia</label><br><br>
+  </div>
+     <div class="btn">
+      <button class="btn-1" type="submit">Confirmar</button>
+     </div>
+
+</form>
+
+</div>
+</body>
+</html>

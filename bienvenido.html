@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Reservarcion</title>
+  <style>
+     *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  body{
+    background-color:lightslategrey;
+  }
+  .container{
+    background-color:rgb(66, 65, 65);
+    display: flex;
+    height: 750px;
+    width: 1000px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.4);
+    margin: auto;
+    margin-top: 70px;
+  }
+  /* Header */
+      
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 768px) {
+            .section {
+                padding: 20px;
+                margin-bottom: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section {
+                padding: 15px;
+                border-radius: 8px;
+            }
+        }
+
+        h2 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        @media (max-width: 768px) {
+            h2 {
+                font-size: 1.5em;
+                margin-bottom: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h2 {
+                font-size: 1.3em;
+            }
+        }
+
+        /* Cancha Container */
+        .cancha-container {
+            perspective: 800px;
+            width: 100%;
+            max-width: 600px;
+            height: 400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @media (max-width: 1024px) {
+            .cancha-container {
+                max-width: 500px;
+                height: 350px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .cancha-container {
+                max-width: 100%;
+                height: 300px;
+                perspective: 600px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .cancha-container {
+                height: 250px;
+                border-radius: 8px;
+                perspective: 500px;
+            }
+        }
+
+        .cancha-wrapper {
+            transform-style: preserve-3d;
+            animation: rotar 20s infinite linear;
+        }
+
+        @keyframes rotar {
+            0% { transform: rotateX(60deg) rotateZ(0deg); }
+            100% { transform: rotateX(60deg) rotateZ(360deg); }
+        }
+
+        .cancha {
+            width: 400px;
+            height: 280px;
+            position: relative;
+            transform-style: preserve-3d;
+        }
+
+        /* Responsive cancha */
+        @media (max-width: 768px) {
+            .cancha {
+                width: 300px;
+                height: 210px;
+            }
+            .cancha-container {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .cancha {
+                width: 250px;
+                height: 175px;
+            }
+            .cancha-container {
+                height: 250px;
+            }
+        }
+
+        /* Césped */
+        .cesped {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                #2ecc71 0%, #27ae60 10%, 
+                #2ecc71 20%, #27ae60 30%,
+                #2ecc71 40%, #27ae60 50%,
+                #2ecc71 60%, #27ae60 70%,
+                #2ecc71 80%, #27ae60 90%,
+                #2ecc71 100%);
+            position: absolute;
+            transform: translateZ(0);
+            border: 3px solid #fff;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+        }
+
+        /* Líneas de la cancha */
+        .linea-media {
+            width: 2px;
+            height: 100%;
+            background: white;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .circulo-central {
+            width: 60px;
+            height: 60px;
+            border: 2px solid white;
+            border-radius: 50%;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .punto-central {
+            width: 6px;
+            height: 6px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Áreas */
+        .area {
+            width: 24%;
+            height: 51.4%;
+            border: 2px solid white;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .area-izq { left: 0; border-left: none; }
+        .area-der { right: 0; border-right: none; }
+
+        /* Arcos */
+        .arco {
+            width: 8%;
+            height: 22.8%;
+            position: absolute;
+            top: 50%;
+            transform-style: preserve-3d;
+        }
+
+        .arco-izq {
+            left: 0;
+            transform: translateY(-50%) translateX(-4%);
+        }
+
+        .arco-der {
+            right: 0;
+            transform: translateY(-50%) translateX(4%);
+        }
+
+        .poste {
+            width: 3px;
+            height: 3px;
+            background: white;
+            position: absolute;
+            border-radius: 50%;
+        }
+
+        .poste-izq-sup { left: 0; top: 0; }
+        .poste-izq-inf { left: 0; bottom: 0; }
+        .poste-der-sup { right: 0; top: 0; }
+        .poste-der-inf { right: 0; bottom: 0; }
+
+        .travesano {
+            width: 100%;
+            height: 2px;
+            background: white;
+            position: absolute;
+        }
+
+        .travesano-sup { top: 0; }
+        .travesano-inf { bottom: 0; }
+
+        .vertical {
+            width: 2px;
+            height: 100%;
+            background: white;
+            position: absolute;
+        }
+
+        .vertical-izq { left: 0; }
+        .vertical-der { right: 0; }
+
+        /* Red del arco */
+        .red {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            background: 
+                repeating-linear-gradient(0deg, transparent, transparent 6px, rgba(255,255,255,0.3) 6px, rgba(255,255,255,0.3) 8px),
+                repeating-linear-gradient(90deg, transparent, transparent 6px, rgba(255,255,255,0.3) 6px, rgba(255,255,255,0.3) 8px);
+            transform: translateZ(-15px);
+        }
+
+        /* Paredes laterales */
+        .pared {
+            position: absolute;
+            background: rgba(100, 100, 100, 0.3);
+            border: 1px solid #555;
+        }
+
+        .pared-norte {
+            width: 100%;
+            height: 12%;
+            top: 0;
+            left: 0;
+            transform-origin: top;
+            transform: rotateX(90deg);
+        }
+
+        .pared-sur {
+            width: 100%;
+            height: 12%;
+            bottom: 0;
+            left: 0;
+            transform-origin: bottom;
+            transform: rotateX(-90deg);
+        }
+
+        .pared-este {
+            width: 100%;
+            height: 12%;
+            right: 0;
+            top: 0;
+            transform-origin: right;
+            transform: rotateY(-90deg);
+        }
+
+        .pared-oeste {
+            width: 100%;
+            height: 12%;
+            left: 0;
+            top: 0;
+            transform-origin: left;
+            transform: rotateY(90deg);
+        }
+
+        /* Luces */
+        .luz {
+            width: 15px;
+            height: 15px;
+            background: radial-gradient(circle, #ffeb3b 0%, transparent 70%);
+            border-radius: 50%;
+            position: absolute;
+            transform: translateZ(80px);
+            box-shadow: 0 0 40px #ffeb3b;
+        }
+
+        .luz1 { left: 20%; top: 25%; }
+        .luz2 { right: 20%; top: 25%; }
+        .luz3 { left: 20%; bottom: 25%; }
+        .luz4 { right: 20%; bottom: 25%; }
+
+        .botonera {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  form {
+    margin: 0;
+  }
+
+  button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.3s;
+    min-width: 90px;
+  }
+
+  button:hover {
+    background-color: #0056b3;
+    transform: scale(1.08);
+  }
+
+  button:active {
+    transform: scale(0.95);
+  }
+
+        
+    </style>
+</style>
+</head>
+<body>
+  <div class="container">
+    <main>
+        <section class="section">
+            <h2>Nuestras Instalaciones</h2>
+            <p style="margin-bottom: 20px;">Contamos con canchas de última generación con césped sintético de alta calidad, iluminación LED y vestuarios completos.</p>
+            
+            <div class="cancha-container">
+                <div class="cancha-wrapper">
+                    <div class="cancha">
+                        <!-- Césped -->
+                        <div class="cesped">
+                            <!-- Líneas -->
+                            <div class="linea-media"></div>
+                            <div class="circulo-central"></div>
+                            <div class="punto-central"></div>
+                            
+                            <!-- Áreas -->
+                            <div class="area area-izq"></div>
+                            <div class="area area-der"></div>
+                            
+                            <!-- Luces -->
+                            <div class="luz luz1"></div>
+                            <div class="luz luz2"></div>
+                            <div class="luz luz3"></div>
+                            <div class="luz luz4"></div>
+                        </div>
+
+                        <!-- Arco Izquierdo -->
+                        <div class="arco arco-izq">
+                            <div class="poste poste-izq-sup"></div>
+                            <div class="poste poste-izq-inf"></div>
+                            <div class="travesano travesano-sup"></div>
+                            <div class="travesano travesano-inf"></div>
+                            <div class="vertical vertical-izq"></div>
+                            <div class="red"></div>
+                        </div>
+
+                        <!-- Arco Derecho -->
+                        <div class="arco arco-der">
+                            <div class="poste poste-der-sup"></div>
+                            <div class="poste poste-der-inf"></div>
+                            <div class="travesano travesano-sup"></div>
+                            <div class="travesano travesano-inf"></div>
+                            <div class="vertical vertical-der"></div>
+                            <div class="red"></div>
+                        </div>
+
+                        <!-- Paredes -->
+                        <div class="pared pared-norte"></div>
+                        <div class="pared pared-sur"></div>
+                        <div class="pared pared-este"></div>
+                        <div class="pared pared-oeste"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <div class="botonera">
+      <form action="/pago" method="POST">
+  <input type="hidden" name="hora" value="10:00">
+  <button type="submit">10:00</button>
+</form>
+
+<form action="/pago" method="POST">
+  <input type="hidden" name="hora" value="11:00">
+  <button type="submit">11:00</button>
+</form>
+
+<form action="/pago" method="POST">
+  <input type="hidden" name="hora" value="12:00">
+  <button type="submit">12:00</button>
+</form>
+
+<form action="/pago" method="POST">
+  <input type="hidden" name="hora" value="13:00">
+  <button type="submit">13:00</button>
+</form>
+
+<form action="/pago" method="POST">
+  <input type="hidden" name="hora" value="14:00">
+  <button type="submit">14:00</button>
+</form>
+<form action="/pago" method="POST">
+  <input type="hidden" name="hora" value="15:00">
+  <button type="submit">15:00</button>
+</form>
+    </div>
+  </div>
+</body>
+</html>
