@@ -66,7 +66,16 @@ body {
   transition: all 0.3s ease;
   cursor: pointer;
 }
+@media (max-width: 768px) {
+  .navbar-collapse {
+    background-color: #000 !important; 
+    padding: 15px; 
+  }
 
+  .navbar-nav .nav-link {
+    padding: 10px 0; 
+  }
+}
 @media (min-width: 768px) {
 
   /* Hover normal solo en pantallas grandes */
@@ -360,29 +369,34 @@ body {
 
 <body>
   <!--Barra de navegación-->
-  <header>
+<header>
     <nav class="navbar navbar-expand-md navbar-dark fixed-top" id="navbar">
       <div class="container-fluid">
+        
         <a data-section="hero" class="navbar-brand ms-3">
-          <img src="erasebg-transformed.png" alt="Logo de la Agencia de Modelos" width="80">
+          <img src="erasebg-transformed.png" alt="Logo Pelu-Canina" width="80">
         </a>
-        <button class="navbar-toggler me-3" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-          aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+
+        <!-- Botón hamburguesa -->
+        <button class="navbar-toggler me-3" type="button" 
+                data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
         </button>
 
+        <!-- MENU DESPLEGABLE (corregido con ID) -->
         <div class="collapse navbar-collapse" id="navbarNav">
-          <div class="navbar-nav ms-auto ps-3 pe-3">
-            <a data-section="hero" class="nav-link">Inicio</a>
-            <a data-section="contacto" class="nav-link">Contacto</a>
-            <a data-section="sobre-nosotros" class="nav-link">Sobre Nosotros</a>
-            <a data-section="servicios" class="nav-link">Servicios</a>
-            <a data-section="modelos" class="nav-link">Modelos</a>
+          <div class="navbar-nav ms-auto">
+            <a class="nav-item nav-link" href="#hero">Inicio</a>
+            <a class="nav-item nav-link" href="#sobre-nosotros">Sobre nosotros</a>
+            <a class="nav-item nav-link" href="#servicios">Servicios</a>
+            <a class="nav-item nav-link" href="#modelos">Opiniones</a>
           </div>
         </div>
+
       </div>
     </nav>
-  </header>
+</header>
 
   <!--Hero principal-->
   <section id="hero" class="d-flex align-items-center justify-content-center text-center text-white position-relative">
@@ -399,24 +413,23 @@ body {
       <div class="col-12 col-xl-6">
         <h2 class="fw-bold mb-4">pelu-canina</h2>
         <p class="mb-3">
-          En 2017 Lorena Roldán fue convocada para <strong>la revista Gente</strong>, luego por <strong>la revista
-            Caras</strong>, donde maquilló a modelos mostrando el talento y la esencia de Tucumán al país.
+          En 2018, Pelu-Canina nació como un pequeño sueño en Monteros, Tucumán. Su fundadora, apasionada por el bienestar animal, comenzó ofreciendo baños y cortes a domicilio, 
+          motivada por el amor profundo hacia los perros y por el deseo de brindar un servicio amable, seguro y profesional.
         </p>
         <p class="mb-3">
-          En este camino de pasión y profesionalismo, nació Lorena Roldán Agencia de Modelos, un espacio de formación
-          integral con más de diez años de trayectoria institucional en Monteros.
+         Con el paso del tiempo, Pelu-Canina se fue convirtiendo en un referente local. Lo que empezó como una actividad independiente, pronto llamó la atención de cuidadores, veterinarios y familias de la zona, 
+         quienes destacaban el cuidado, la paciencia y la dedicación puestos en cada mascota.
         </p>
         <p class="mb-3">
-          Desde hace dos años, <strong>cada sábado se dictan clases abiertas a partir de los 5 años y sin límite de
-            edad</strong>, con una propuesta inclusiva y profesional, que apunta no solo a enseñar técnicas de pasarela,
-          sino también a fortalecer la confianza, la seguridad y la proyección personal de cada alumno y alumna.
+         En este camino de crecimiento y compromiso, Pelu-Canina evolucionó hasta transformarse en un espacio especializado de estética y
+          bienestar canino, donde cada perro es atendido con cariño, respeto y técnicas profesionales. Desde hace varios años, ofrecemos servicios integrales de baño, corte, spa y deslanado, pensados para realzar la salud, la comodidad y la belleza natural de cada mascota.
         </p>
         <p class="mb-3">
-          En la agencia formamos a quienes desean vivir el fascinante mundo de la moda, ofreciendo herramientas,
-          experiencias y oportunidades que trascienden lo artístico y <strong>contribuyen a un verdadero crecimiento
-            personal</strong>.
+         Cada semana abrimos nuestras puertas con una propuesta cercana e inclusiva, diseñada para que los perros —desde cachorros hasta adultos mayores— vivan una experiencia tranquila y positiva. Nuestro objetivo no es solo mejorar su imagen, sino también fortalecer su bienestar emocional, su confianza y su comodidad.
+         En Pelu-Canina cuidamos a quienes nos acompañan todos los días con lealtad incondicional. Brindamos herramientas, 
+         atención y dedicación que trascienden lo estético para convertirse en una verdadera experiencia de cuidado y amor.
         </p>
-        <p><em>Lorena Roldán</em> – Creadora</p>
+        <p><em>Pelu-Canina</em> – Creado con amor para tu mejor amigo</p>
       </div>
       <div class="col-12 col-xl-6 text-center">
         <img src="perro-bano.webp" alt="imagen de los modelos"
@@ -434,28 +447,16 @@ body {
         profesional en el mundo de la moda. Aquí podrás aprender y perfeccionarte en:</p>
       <div class="grid-container">
         <div class="tarjet">
-          <img src="./images/services/Publicidad.png" alt="Publicidad y campañas" width="300" />
-          <h3>Publicidad y Campañas</h3>
+          <img src="descarga.jpeg" alt="Publicidad y campañas" width="300" />
+          <h3>Baño completo</h3>
         </div>
         <div class="tarjet">
-          <img src="./images/services/Automaquillaje.jpg" alt="Automaquillaje y peinado" width="300" />
-          <h3>Automaquillaje y Peinado</h3>
+          <img src="descarga.png" alt="Automaquillaje y peinado" width="300" />
+          <h3>corte de pelo</h3>
         </div>
         <div class="tarjet">
-          <img src="./images/services/Pasarela.jpg" alt="Pasarela profesional" width="300" />
-          <h3>Pasarela profesional</h3>
-        </div>
-        <div class="tarjet">
-          <img src="./images/services/Fotografia.jpg" alt="Fotografía y producción" width="300" />
-          <h3>Fotografía y Producción</h3>
-        </div>
-        <div class="tarjet">
-          <img src="./images/services/Proyección.png" alt="Proyección nacional e internacional" width="300" />
-          <h3>Proyección nacional e internacional</h3>
-        </div>
-        <div class="tarjet">
-          <img src="./images/services/Seguridad.png" alt="Seguridad y desenvolvimiento" width="300" />
-          <h3>Seguridad y Desenvolvimiento</h3>
+          <img src="perro-bano.webp" alt="Pasarela profesional" width="300" />
+          <h3>baño</h3>
         </div>
       </div>
     </div>
@@ -463,23 +464,20 @@ body {
 
   <!--Carrusel de modelos-->
   <section id="modelos" class="container-fluid py-5">
-    <h2 class="text-center fw-bold mb-4 px-3">Descubre algunos de nuestros modelos</h2>
+    <h2 class="text-center fw-bold mb-4 px-3">Opiniones de Nuestros Clientes</h2>
     <div id="carruselModelos" class="carousel slide px-3" data-bs-ride="carousel">
       <div class="carousel-inner">
 
         <div class="carousel-item active">
           <div class="row g-4 align-items-center">
             <div class="col-sm-6 d-flex justify-content-center">
-              <img src="./images/models/modelo1.jpg" class="img-fluid rounded" alt="Modelo 1"
+              <img src="perro-bano.webp" class="img-fluid rounded" alt="Modelo 1"
                 style="max-height: 500px; object-fit: cover;">
             </div>
             <div class="col-sm-6 d-flex flex-column justify-content-center px-4">
-              <h3 class="mb-3">Sol Roldán</h3>
-              <p class="mb-3">Edad: 18<br>
-                Modelo profesional de pasarela y fotografía con más de tres años de experiencia. Participó en certámenes
-                nacionales y campañas publicitarias para marcas locales.</p>
-              <a href="https://www.instagram.com/solroldan_okk/" target="_blank" class="text-decoration-none"><i
-                  class="bi bi-instagram"></i> @solroldan_okk</a>
+              <h3 class="mb-3">Sol</h3>
+              <p class="mb-3">Edad: 3<br>
+                “Excelente atención, dejaron a mi perrita hermosa.”.</p>
             </div>
           </div>
         </div>
@@ -487,16 +485,14 @@ body {
         <div class="carousel-item">
           <div class="row g-4 align-items-center">
             <div class="col-sm-6 d-flex justify-content-center">
-              <img src="./images/models/modelo2.jpg" class="img-fluid rounded" alt="Modelo 2"
+              <img src="perro-bano.webp" class="img-fluid rounded" alt="Modelo 2"
                 style="max-height: 500px; object-fit: cover;">
             </div>
             <div class="col-sm-6 d-flex flex-column justify-content-center px-4">
-              <h3 class="mb-3">Paula Ybrahim</h3>
-              <p class="mb-3">Edad: 22<br>
-                Modelo profesional de pasarela y fotografía con más de tres años de experiencia. Participó en certámenes
-                nacionales y campañas publicitarias para marcas locales.</p>
-              <a href="https://www.instagram.com/pauuybrahim_/" target="_blank" class="text-decoration-none"><i
-                  class="bi bi-instagram"></i> @pauuybrahim_</a>
+              <h3 class="mb-3">Paula</h3>
+              <p class="mb-3">Edad: 8<br>
+                Rápidos, prolijos y muy profesionales.</p>
+              
             </div>
           </div>
         </div>
@@ -504,16 +500,14 @@ body {
         <div class="carousel-item">
           <div class="row g-4 align-items-center">
             <div class="col-sm-6 d-flex justify-content-center">
-              <img src="./images/models/modelo3.jpg" class="img-fluid rounded" alt="Modelo 3"
+              <img src="perro-bano.webp" class="img-fluid rounded" alt="Modelo 3"
                 style="max-height: 500px; object-fit: cover;">
             </div>
             <div class="col-sm-6 d-flex flex-column justify-content-center px-4">
-              <h3 class="mb-3">Micaela Quiroga</h3>
-              <p class="mb-3">Edad: 20<br>
-                Modelo profesional de pasarela y fotografía con más de tres años de experiencia. Participó en certámenes
-                nacionales y campañas publicitarias para marcas locales.</p>
-              <a href="https://www.instagram.com/micaquiroga__/" target="_blank" class="text-decoration-none"><i
-                  class="bi bi-instagram"></i> @micaquiroga__</a>
+              <h3 class="mb-3">Mica</h3>
+              <p class="mb-3">Edad:7<br>
+               Siempre los elijo, trabajan con mucho amor.</p>
+             
             </div>
           </div>
         </div>
@@ -521,16 +515,14 @@ body {
         <div class="carousel-item">
           <div class="row g-4 align-items-center">
             <div class="col-sm-6 d-flex justify-content-center">
-              <img src="./images/models/modelo4.jpg" class="img-fluid rounded" alt="Modelo 4"
+              <img src="perro-bano.webp" class="img-fluid rounded" alt="Modelo 4"
                 style="max-height: 500px; object-fit: cover;">
             </div>
             <div class="col-sm-6 d-flex flex-column justify-content-center px-4">
-              <h3 class="mb-3">Candela Acuña</h3>
-              <p class="mb-3">Edad: 22<br>
-                Modelo profesional de pasarela y fotografía con más de tres años de experiencia. Participó en certámenes
-                nacionales y campañas publicitarias para marcas locales.</p>
-              <a href="https://www.instagram.com/_cande_2a__/" target="_blank" class="text-decoration-none"><i
-                  class="bi bi-instagram"></i> @_cande_2a_</a>
+              <h3 class="mb-3">Roly</h3>
+              <p class="mb-3">Edad: 6<br>
+               Mi cachorro no tuvo miedo, súper cuidadosos.</p>
+             
             </div>
           </div>
         </div>
@@ -541,8 +533,8 @@ body {
 
   <!--Boton de retorno al inicio-->
  <section id="boton-retorno">
-  <button id="btn-subir">
-    <img src="images/flecha.png" alt="Volver al inicio" width="20">
+  <button>
+    <a href="#hero" ><img src="flecha.png" alt="Volver al inicio" width="20"></a>
   </button>
 </section>
 
@@ -552,30 +544,17 @@ body {
       <div class="row align-items-center gy-3">
         <div class="col-12">
           <p class="mb-2 mb-md-3">
-            © 2025 Lorena Roldán Agencia de Modelos · Monteros, Tucumán · Todos los derechos reservados
+           © 2025 Pelu-Canina · Concepcion, Tucumán · Todos los derechos reservados
           </p>
         </div>
         <div class="col-12">
-          <a href="https://www.instagram.com/lr.agenciademodelos?igsh=MTdpazlsOG41d3BqYg==" target="_blank"
-            class="text-decoration-none"><i class="bi bi-instagram"></i> @lr.agenciademodelos
+          <a href="https://www.instagram.com/rosel723?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank"
+            class="text-decoration-none"><i class="bi bi-instagram"></i> @lr.Pelu-Canina
           </a>
         </div>
       </div>
     </footer>
   </section>
-
-  <!--Botón de WhatsApp-->
-  <a href="https://wa.link/8dm60z" target="_blank" rel="noopener noreferrer" aria-label="Botón de WhatsApp"
-    class="whatsapp-btn">
-    <ion-icon name="logo-whatsapp"></ion-icon>
-  </a>
-
-  <!--Scripts-->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
-    crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@2.6.4/dist/email.min.js"></script>
-  <script src="./funcionalidad.js"></script>
-</body>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
 </html>
